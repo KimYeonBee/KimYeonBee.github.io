@@ -153,11 +153,12 @@
       width: 78px;
       height: 38px;
       padding: 4px;
-      border: 1px solid rgba(255, 255, 255, 0.26);
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
       border-radius: var(--radius-pill);
-      background: #55566f;
+      background: rgba(255, 255, 255, 0.18);
       color: #ffffff;
-      box-shadow: inset 0 0 0 1px rgba(17, 17, 17, 0.18);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(10px);
       cursor: pointer;
       font-family: inherit;
       font-size: 11px;
@@ -174,7 +175,7 @@
       width: 33px;
       height: 30px;
       border-radius: var(--radius-pill);
-      color: rgba(255, 255, 255, 0.78);
+      color: rgba(17, 17, 17, 0.62);
       transition: color 160ms ease;
     }
 
@@ -182,7 +183,7 @@
     html[lang="en"] .lang-toggle .en {
       color: var(--ink);
       background: var(--marker-yellow);
-      box-shadow: 2px 2px 0 rgba(17, 17, 17, 0.35);
+      box-shadow: 1px 1px 0 rgba(17, 17, 17, 0.25);
     }
 
     .lang-toggle:hover {
@@ -505,8 +506,9 @@
 
     .intro-grid {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 18px;
+      grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.02fr);
+      align-items: stretch;
+      gap: clamp(18px, 3vw, 30px);
     }
 
     .intro-card,
@@ -518,12 +520,56 @@
       padding: clamp(20px, 3vw, 30px);
     }
 
+    .intro-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .intro-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 9px;
+      background: var(--event-orange);
+      border-bottom: 3px solid var(--ink);
+    }
+
+    .intro-card.vision-card {
+      display: grid;
+      align-content: center;
+      gap: 22px;
+      background:
+        linear-gradient(135deg, rgba(255, 228, 92, 0.34) 0 34%, transparent 34% 100%),
+        var(--paper-white);
+    }
+
+    .vision-card::before {
+      background: var(--com2us-red);
+    }
+
+    .vision-tag {
+      width: fit-content;
+      padding: 7px 12px;
+      border: 3px solid var(--ink);
+      border-radius: var(--radius-pill);
+      background: var(--marker-yellow);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
     .intro-card h3,
     .skill-card h3 {
       margin: 0 0 14px;
       font-size: 24px;
       font-weight: 900;
       line-height: 1.15;
+    }
+
+    .vision-card h3 {
+      max-width: 560px;
+      margin-bottom: 0;
+      font-size: clamp(29px, 3.8vw, 43px);
+      line-height: 1.08;
     }
 
     .intro-card p {
@@ -533,7 +579,39 @@
       font-weight: 750;
     }
 
-    .info-list {
+    .vision-card p {
+      max-width: 600px;
+      font-size: 17px;
+      line-height: 1.75;
+    }
+
+    .vision-points {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .vision-point {
+      min-height: 82px;
+      padding: 12px;
+      border: 3px solid var(--ink);
+      border-radius: var(--radius-sm);
+      background: var(--canvas-cream);
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .vision-point strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--urgency-red);
+      font-size: 12px;
+    }
+
+    .profile-detail-list,
+    .activity-list {
       margin: 0;
       padding: 0;
       list-style: none;
@@ -541,22 +619,55 @@
       gap: 10px;
     }
 
-    .info-list li {
+    .profile-detail-list {
+      margin-bottom: 22px;
+    }
+
+    .profile-detail-list li,
+    .activity-list li {
       display: grid;
-      grid-template-columns: 96px minmax(0, 1fr);
-      gap: 12px;
-      align-items: start;
-      padding: 11px 13px;
-      border: 3px solid var(--ink);
-      border-radius: var(--radius-sm);
-      background: var(--canvas-cream);
+      grid-template-columns: 76px minmax(0, 1fr);
+      gap: 13px;
+      align-items: center;
+      min-height: 50px;
+      padding: 10px 12px;
+      border: 2px solid rgba(17, 17, 17, 0.18);
+      border-radius: var(--radius-xs);
+      background: rgba(255, 244, 211, 0.58);
       font-weight: 850;
     }
 
-    .info-list strong {
+    .profile-detail-list strong,
+    .activity-list strong {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 28px;
+      padding: 4px 8px;
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-pill);
+      background: var(--paper-white);
       color: var(--urgency-red);
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 900;
+    }
+
+    .profile-detail-list span,
+    .activity-list span {
+      display: block;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 850;
+    }
+
+    .activity-heading {
+      margin: 0 0 10px;
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .activity-list li {
+      grid-template-columns: 76px minmax(0, 1fr);
     }
 
     .project-list {
@@ -597,7 +708,7 @@
 
     .project-visual {
       position: relative;
-      min-height: 210px;
+      height: 210px;
       overflow: hidden;
       display: grid;
       place-items: center;
@@ -612,6 +723,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center;
       display: block;
     }
 
@@ -839,7 +951,7 @@
       }
 
       .project-visual {
-        min-height: 230px;
+        height: 230px;
       }
     }
 
@@ -880,7 +992,14 @@
         width: 100%;
       }
 
-      .info-list li {
+      .profile-detail-list li,
+      .activity-list li,
+      .profile-detail-list,
+      .activity-list {
+        grid-template-columns: 1fr;
+      }
+
+      .vision-points {
         grid-template-columns: 1fr;
       }
 
@@ -889,7 +1008,7 @@
       }
 
       .project-visual {
-        min-height: 190px;
+        height: 190px;
       }
 
       .project-content h3 {
@@ -911,7 +1030,7 @@
         <a href="#about" data-i18n data-ko="소개" data-en="About">소개</a>
         <a href="#projects" data-i18n data-ko="프로젝트" data-en="Projects">프로젝트</a>
         <a href="#skills" data-i18n data-ko="스킬" data-en="Skills">스킬</a>
-        <a href="mailto:yeonbee0427@gmail.com" data-i18n data-ko="문의" data-en="Contact">문의</a>
+        <a href="#contact" data-i18n data-ko="문의" data-en="Contact">문의</a>
       </div>
       <button class="lang-toggle" type="button" aria-label="Switch language" aria-pressed="false">
         <span class="en">ENG</span>
@@ -928,9 +1047,9 @@
             AI로 만드는<br>
             <span class="hero-title-accent">서비스 빌더</span>
           </h1>
-          <p class="lead" data-i18n data-ko="AI를 활용해 아이디어를 빠르게 실험하고, 사용자가 직접 만지는 웹 서비스로 연결합니다. 데이터 분석, AI 모델링, 바이브코딩 기반 제품 구현까지 프로젝트의 흐름을 끝까지 밀어붙입니다." data-en="I turn AI ideas into working web services. My work spans data analysis, AI modeling, LLM-powered pipelines, and fast product implementation with AI-assisted development.">
+          <p class="lead" data-i18n data-ko="AI를 활용해 아이디어를 빠르게 실험하고, 사용자가 직접 만지는 웹 서비스로 연결합니다. 데이터 분석, AI 모델링, 웹프로그래밍 기반 제품 구현까지 프로젝트의 흐름을 끝까지 밀어붙입니다." data-en="I turn AI ideas into working web services. My work spans data analysis, AI modeling, LLM-powered pipelines, and fast product implementation with web programming.">
             AI를 활용해 아이디어를 빠르게 실험하고, 사용자가 직접 만지는 웹 서비스로 연결합니다.
-            데이터 분석, AI 모델링, 바이브코딩 기반 제품 구현까지 프로젝트의 흐름을 끝까지 밀어붙입니다.
+            데이터 분석, AI 모델링, 웹프로그래밍 기반 제품 구현까지 프로젝트의 흐름을 끝까지 밀어붙입니다.
           </p>
           <div class="hero-actions">
             <a class="button" href="#projects" data-i18n data-ko="프로젝트 보기" data-en="View projects">프로젝트 보기</a>
@@ -955,11 +1074,12 @@
             </div>
 
             <div class="profile-face back" aria-label="Profile back side">
-              <div class="back-title" data-i18n-html data-ko="AI AGENT<br>READY" data-en="AI AGENT<br>READY">AI AGENT<br>READY</div>
+              <div class="back-title" data-i18n-html data-ko="CONTACT<br>CARD" data-en="CONTACT<br>CARD">CONTACT<br>CARD</div>
               <ul class="back-list">
-                <li data-i18n-html data-ko="<strong>FOCUS</strong>LLM 기반 학습 서비스 · AI 자동화" data-en="<strong>FOCUS</strong>LLM learning tools · AI automation"><strong>FOCUS</strong>LLM 기반 학습 서비스 · AI 자동화</li>
-                <li><strong>STACK</strong>Python · OpenAI API · TypeScript</li>
-                <li data-i18n-html data-ko="<strong>EDGE</strong>AI 파이프라인을 직접 설계하고 코딩한 경험" data-en="<strong>EDGE</strong>Designed and coded AI pipelines for a real service"><strong>EDGE</strong>AI 파이프라인을 직접 설계하고 코딩한 경험</li>
+                <li data-i18n-html data-ko="<strong>EMAIL</strong><a href='mailto:yeonbee0427@gmail.com'>yeonbee0427@gmail.com</a>" data-en="<strong>EMAIL</strong><a href='mailto:yeonbee0427@gmail.com'>yeonbee0427@gmail.com</a>"><strong>EMAIL</strong><a href="mailto:yeonbee0427@gmail.com">yeonbee0427@gmail.com</a></li>
+                <li data-i18n-html data-ko="<strong>PHONE</strong><a href='tel:+821031457863'>010-3145-7863</a>" data-en="<strong>PHONE</strong><a href='tel:+821031457863'>010-3145-7863</a>"><strong>PHONE</strong><a href="tel:+821031457863">010-3145-7863</a></li>
+                <li data-i18n-html data-ko="<strong>BIRTH</strong>2003.04.27" data-en="<strong>BIRTH</strong>2003.04.27"><strong>BIRTH</strong>2003.04.27</li>
+                <li data-i18n-html data-ko="<strong>LOCATION</strong>Seoul, Korea" data-en="<strong>LOCATION</strong>Seoul, Korea"><strong>LOCATION</strong>Seoul, Korea</li>
               </ul>
               <div class="hover-hint" data-i18n data-ko="앞면 보기" data-en="front side">앞면 보기</div>
             </div>
@@ -978,21 +1098,32 @@
 
         <div class="intro-grid">
           <article class="intro-card">
+            <h3 data-i18n data-ko="기본 정보" data-en="Profile">기본 정보</h3>
+            <ul class="profile-detail-list">
+              <li data-i18n-html data-ko="<strong>학력</strong><span>동국대학교 재학, GPA 3.91</span>" data-en="<strong>Education</strong><span>Dongguk University, GPA 3.91</span>"><strong>학력</strong><span>동국대학교 재학, GPA 3.91</span></li>
+              <li data-i18n-html data-ko="<strong>전공</strong><span>정치외교학과 / 소프트웨어AI</span>" data-en="<strong>Major</strong><span>Political Science / Software AI</span>"><strong>전공</strong><span>정치외교학과 / 소프트웨어AI</span></li>
+              <li data-i18n-html data-ko="<strong>관심</strong><span>AI 서비스, 업무 자동화, 데이터사이언스, 프론트엔드</span>" data-en="<strong>Focus</strong><span>AI services, automation, data science, frontend</span>"><strong>관심</strong><span>AI 서비스, 업무 자동화, 데이터사이언스, 프론트엔드</span></li>
+            </ul>
+            <h4 class="activity-heading" data-i18n data-ko="활동" data-en="Activities">활동</h4>
+            <ul class="activity-list">
+              <li data-i18n-html data-ko="<strong>동아리</strong><span>멋쟁이사자처럼 FE · 2025.03 - 2025.11</span>" data-en="<strong>Club</strong><span>LIKELION · 2025.03 - 2025.11</span>"><strong>동아리</strong><span>멋쟁이사자처럼 FE · 2025.03 - 2025.11</span></li>
+              <li data-i18n-html data-ko="<strong>동아리</strong><span>데이터분석 연합동아리 DF · 2025.01 - 2026.02</span>" data-en="<strong>Club</strong><span>Data analysis club DF · 2025.01 - 2026.02</span>"><strong>동아리</strong><span>데이터분석 연합동아리 DF · 2025.01 - 2026.02</span></li>
+              <li data-i18n-html data-ko="<strong>근무</strong><span>온핏스마트짐 을지트윈타워점 · 2024.06 - 2025.09</span>" data-en="<strong>Work</strong><span>Onfit Smart Gym Eulji Twin Tower · 2024.06 - 2025.09</span>"><strong>근무</strong><span>온핏스마트짐 을지트윈타워점 · 2024.06 - 2025.09</span></li>
+            </ul>
+          </article>
+
+          <article class="intro-card vision-card">
+            <span class="vision-tag" data-i18n data-ko="자기소개" data-en="Career Direction">자기소개</span>
             <h3 data-i18n data-ko="사회를 읽고, 데이터로 확인하고, 제품으로 보여주는 사람" data-en="Reading society, testing with data, shipping as products">사회를 읽고, 데이터로 확인하고, 제품으로 보여주는 사람</h3>
             <p data-i18n data-ko="노동, 정치, 도시, 복지처럼 사람의 생활과 연결된 주제를 데이터로 분석해왔습니다. 동시에 웹 서비스를 직접 만들며 분석 결과가 사용자 경험으로 이어지는 방법을 탐구합니다." data-en="I have analyzed topics connected to everyday life, including labor, politics, cities, and welfare. I also build web services to connect analysis with actual user experiences.">
               노동, 정치, 도시, 복지처럼 사람의 생활과 연결된 주제를 데이터로 분석해왔습니다.
               동시에 웹 서비스를 직접 만들며 분석 결과가 사용자 경험으로 이어지는 방법을 탐구합니다.
             </p>
-          </article>
-
-          <article class="intro-card">
-            <h3 data-i18n data-ko="기본 정보" data-en="Profile">기본 정보</h3>
-            <ul class="info-list">
-              <li data-i18n-html data-ko="<strong>학력</strong><span>동국대학교 재학, GPA 3.91</span>" data-en="<strong>Education</strong><span>Dongguk University, GPA 3.91</span>"><strong>학력</strong><span>동국대학교 재학, GPA 3.91</span></li>
-              <li data-i18n-html data-ko="<strong>전공</strong><span>정치외교학과 / 소프트웨어AI</span>" data-en="<strong>Major</strong><span>Political Science / Software AI</span>"><strong>전공</strong><span>정치외교학과 / 소프트웨어AI</span></li>
-              <li data-i18n-html data-ko="<strong>관심</strong><span>AI 서비스, 업무 자동화, 데이터사이언스, 프론트엔드</span>" data-en="<strong>Focus</strong><span>AI services, automation, data science, frontend</span>"><strong>관심</strong><span>AI 서비스, 업무 자동화, 데이터사이언스, 프론트엔드</span></li>
-              <li data-i18n-html data-ko="<strong>연락</strong><span><a href='mailto:yeonbee0427@gmail.com'>yeonbee0427@gmail.com</a></span>" data-en="<strong>Contact</strong><span><a href='mailto:yeonbee0427@gmail.com'>yeonbee0427@gmail.com</a></span>"><strong>연락</strong><span><a href="mailto:yeonbee0427@gmail.com">yeonbee0427@gmail.com</a></span></li>
-            </ul>
+            <div class="vision-points" aria-label="Career strengths">
+              <div class="vision-point" data-i18n-html data-ko="<strong>Frame</strong>사회 문제를 구조화" data-en="<strong>Frame</strong>Frame social issues"><strong>Frame</strong>사회 문제를 구조화</div>
+              <div class="vision-point" data-i18n-html data-ko="<strong>Analyze</strong>데이터로 검증" data-en="<strong>Analyze</strong>Validate with data"><strong>Analyze</strong>데이터로 검증</div>
+              <div class="vision-point" data-i18n-html data-ko="<strong>Ship</strong>서비스로 구현" data-en="<strong>Ship</strong>Build usable services"><strong>Ship</strong>서비스로 구현</div>
+            </div>
           </article>
         </div>
       </div>
@@ -1007,197 +1138,73 @@
         </div>
 
         <div class="project-list">
-          <article class="project-row">
+          <a class="project-row" href="https://github.com/KimYeonBee/2026-1-CCD-1-202moon-03-ai" target="_blank" rel="noopener noreferrer" aria-label="TADAC GitHub repository">
             <div class="project-visual red" data-label="LLM PIPELINE" data-label-ko="LLM 파이프라인" data-label-en="LLM PIPELINE">
               <div class="placeholder-icon">TD</div>
               <span class="image-note" data-i18n data-ko="이미지 준비중" data-en="image soon">이미지 준비중</span>
             </div>
             <div class="project-content">
-              <div class="project-date">2026.1 Capstone</div>
+              <div class="project-date">2026.3 - present</div>
               <h3>TADAC</h3>
-              <p data-i18n data-ko="ADHD 학습자를 위한 영상 기반 집중 보조 학습 서비스입니다. 아이디어 발제와 프로젝트 기획을 맡고, Whisper STT와 GPT 기반 키워드 추출, 타임스탬프 매핑, 퀴즈/요약 생성으로 이어지는 AI 파이프라인 설계 및 코딩을 담당하고 있습니다." data-en="A video-based focus support learning service for learners with ADHD. I proposed the idea, planned the project, and am designing and coding the AI pipeline: Whisper STT, GPT keyword extraction, timestamp mapping, quiz generation, and AI summaries.">
-                ADHD 학습자를 위한 영상 기반 집중 보조 학습 서비스입니다. 아이디어 발제와 프로젝트 기획을 맡고,
-                Whisper STT와 GPT 기반 키워드 추출, 타임스탬프 매핑, 퀴즈/요약 생성으로 이어지는
-                AI 파이프라인 설계 및 코딩을 담당하고 있습니다.
+              <p data-i18n data-ko="영상 집중이 어려운 ADHD 학습자를 위해 '영상학습을 게임처럼' 이어가도록 돕는 플랫폼입니다. 아이디어 발제와 서비스 기획을 맡았고, 영상/YouTube 입력을 Whisper STT, GPT 자막 교정, 키워드 추출, 퀴즈·복습노트 생성으로 연결하는 AI 파이프라인을 구현했습니다." data-en="A platform that helps learners with ADHD experience video learning like a game. I proposed the idea, led product planning, and built an AI pipeline that turns videos or YouTube URLs into Whisper STT, GPT transcript refinement, keyword extraction, quizzes, and review notes.">
+                영상 집중이 어려운 ADHD 학습자를 위해 '영상학습을 게임처럼' 이어가도록 돕는 플랫폼입니다.
+                아이디어 발제와 서비스 기획을 맡았고, 영상/YouTube 입력을 Whisper STT, GPT 자막 교정,
+                키워드 추출, 퀴즈·복습노트 생성으로 연결하는 AI 파이프라인을 구현했습니다.
               </p>
               <div class="tag-row">
+                <span class="tag role" data-i18n data-ko="아이디어 발제" data-en="Idea Proposal">아이디어 발제</span>
+                <span class="tag role" data-i18n data-ko="서비스 기획" data-en="Product Planning">서비스 기획</span>
                 <span class="tag ai" data-i18n data-ko="AI 파이프라인" data-en="AI Pipeline">AI 파이프라인</span>
-                <span class="tag ai" data-i18n data-ko="LLM 기능 구현" data-en="LLM Feature Build">LLM 기능 구현</span>
                 <span class="tag ai">Whisper STT</span>
-                <span class="tag ai">GPT-4o-mini</span>
-                <span class="tag role" data-i18n data-ko="프로젝트 기획" data-en="Product Planning">프로젝트 기획</span>
+                <span class="tag ai" data-i18n data-ko="GPT 자막 교정" data-en="GPT Transcript Refinement">GPT 자막 교정</span>
               </div>
             </div>
-          </article>
+          </a>
 
-          <article class="project-row">
+          <a class="project-row" href="https://velog.io/@yeonbee0427/%EA%B7%B8%EB%A3%B9%EB%A7%A4%EC%B9%98GroupMatch%EB%A5%BC-%EC%86%8C%EA%B0%9C%ED%95%A9%EB%8B%88%EB%8B%A4" target="_blank" rel="noopener noreferrer" aria-label="GroupMatch Velog article">
             <div class="project-visual orange" data-label="SERVICE" data-label-ko="서비스" data-label-en="SERVICE">
-              <div class="placeholder-icon">GM</div>
-              <span class="image-note" data-i18n data-ko="이미지 준비중" data-en="image soon">이미지 준비중</span>
+              <img src="https://velog.velcdn.com/images/yeonbee0427/post/66ffb35c-0996-480f-bf21-69697e87bf72/image.png" alt="GroupMatch 서비스 썸네일">
             </div>
             <div class="project-content">
               <div class="project-date">2025.12 - Present</div>
               <h3>GroupMatch</h3>
-              <p data-i18n data-ko="거리 기반 팀 매칭 서비스입니다. 서비스 기획, 디자인, 개발을 모두 직접 진행했고 AI를 활용해 기능 구현과 운영 개선을 이어가고 있습니다. LLM 기반 개발 도구를 적극적으로 활용해 아이디어를 제품 기능으로 빠르게 검증한 경험입니다." data-en="A location-based team matching service. I handled planning, design, and development, and I continue to improve the service using AI-assisted development workflows.">
-                거리 기반 팀 매칭 서비스입니다. 서비스 기획, 디자인, 개발을 모두 직접 진행했고
-                AI를 활용해 기능 구현과 운영 개선을 이어가고 있습니다. LLM 기반 개발 도구를 적극적으로 활용해
-                아이디어를 제품 기능으로 빠르게 검증한 경험입니다.
+              <p data-i18n data-ko="기획부터 디자인, 개발, 배포와 운영까지 혼자 A-Z로 만든 그룹 운영 서비스입니다. 실제 지하철 이동시간과 공평성을 고려해 중간 장소를 추천하고, 장소·MBTI·관심사 조건을 조합해 MT, 동아리, 스터디 조 편성을 자동화합니다." data-en="A group coordination service I built end-to-end by myself, from planning and design to development, deployment, and operation. It recommends fair midpoint stations using real subway travel time and automates group assignment with location, MBTI, and interest-based conditions.">
+                기획부터 디자인, 개발, 배포와 운영까지 혼자 A-Z로 만든 그룹 운영 서비스입니다.
+                실제 지하철 이동시간과 공평성을 고려해 중간 장소를 추천하고, 장소·MBTI·관심사 조건을 조합해
+                MT, 동아리, 스터디 조 편성을 자동화합니다.
               </p>
               <div class="tag-row">
-                <span class="tag role" data-i18n data-ko="서비스 기획" data-en="Service Planning">서비스 기획</span>
-                <span class="tag role" data-i18n data-ko="프론트엔드" data-en="Frontend">프론트엔드</span>
-                <span class="tag ai">AI-assisted Build</span>
-                <span class="tag ai" data-i18n data-ko="바이브코딩" data-en="Vibe Coding">바이브코딩</span>
-                <span class="tag" data-i18n data-ko="운영/유지보수" data-en="Operation">운영/유지보수</span>
+                <span class="tag role" data-i18n data-ko="1인 A-Z 개발" data-en="Solo A-Z Build">1인 A-Z 개발</span>
+                <span class="tag role" data-i18n data-ko="기획/디자인/개발" data-en="Planning/Design/Dev">기획/디자인/개발</span>
+                <span class="tag role" data-i18n data-ko="장소 추천" data-en="Place Recommendation">장소 추천</span>
+                <span class="tag role" data-i18n data-ko="자동 조 편성" data-en="Auto Team Matching">자동 조 편성</span>
+                <span class="tag" data-i18n data-ko="지하철 이동시간" data-en="Subway Travel Time">지하철 이동시간</span>
               </div>
             </div>
-          </article>
+          </a>
 
-          <article class="project-row">
+          <a class="project-row" href="https://github.com/line4thon-SilverNavi/Front" target="_blank" rel="noopener noreferrer" aria-label="SilverNavi GitHub repository">
             <div class="project-visual yellow" data-label="WELFARE" data-label-ko="복지" data-label-en="WELFARE">
-              <div class="placeholder-icon">SN</div>
-              <span class="image-note" data-i18n data-ko="이미지 준비중" data-en="image soon">이미지 준비중</span>
+              <img src="https://camo.githubusercontent.com/e2c291210f70d2bd98c4b0660b08508c5d7d41b34cd63ea5df2d8e3652d20268/68747470733a2f2f692e706f7374696d672e63632f7a473368393044762f352e706e67" alt="SilverNavi 서비스 썸네일">
             </div>
             <div class="project-content">
               <div class="project-date">2025.10 - 2025.12</div>
               <h3>SilverNavi</h3>
-              <p data-i18n data-ko="요양원 찾기 복지 서비스입니다. 프론트엔드 파트를 맡아 모바일 웹 전체를 구현했고, Tech for All: 기술로 잇는 사회혁신 공모전에서 장려상을 수상했습니다." data-en="A welfare service for finding nursing homes. I implemented the full mobile web frontend and won an encouragement award at the Tech for All social innovation contest.">
-                요양원 찾기 복지 서비스입니다. 프론트엔드 파트를 맡아 모바일 웹 전체를 구현했고,
-                Tech for All: 기술로 잇는 사회혁신 공모전에서 장려상을 수상했습니다.
+              <p data-i18n data-ko="어르신과 가족이 복지를 처음 인지하고 참여할 수 있도록 돕는 통합 복지 참여 플랫폼입니다. 사용자 화면과 시설 관리자 화면을 React/TypeScript로 구현하고, Kakao Maps 기반 시설 탐색과 복지시설 운영·홍보·관리 흐름을 연결했습니다." data-en="An integrated welfare participation platform that helps older adults and families discover and enter welfare services. I built user and admin frontends with React/TypeScript, connecting Kakao Maps-based facility discovery with facility operation, promotion, and management flows.">
+                어르신과 가족이 복지를 처음 인지하고 참여할 수 있도록 돕는 통합 복지 참여 플랫폼입니다.
+                사용자 화면과 시설 관리자 화면을 React/TypeScript로 구현하고, Kakao Maps 기반 시설 탐색과
+                복지시설 운영·홍보·관리 흐름을 연결했습니다.
               </p>
               <div class="tag-row">
-                <span class="tag role" data-i18n data-ko="프론트엔드" data-en="Frontend">프론트엔드</span>
-                <span class="tag" data-i18n data-ko="모바일 웹" data-en="Mobile Web">모바일 웹</span>
-                <span class="tag" data-i18n data-ko="복지 서비스" data-en="Welfare Service">복지 서비스</span>
+                <span class="tag role">React + TypeScript</span>
+                <span class="tag">Styled Components</span>
+                <span class="tag" data-i18n data-ko="Kakao Maps API" data-en="Kakao Maps API">Kakao Maps API</span>
+                <span class="tag" data-i18n data-ko="사용자 화면" data-en="Admin Frontend">사용자 화면</span>
                 <span class="tag award" data-i18n data-ko="장려상" data-en="Award">장려상</span>
               </div>
             </div>
-          </article>
+          </a>
 
-          <article class="project-row">
-            <div class="project-visual red" data-label="AI" data-label-ko="AI" data-label-en="AI">
-              <div class="placeholder-icon">HAI</div>
-              <span class="image-note" data-i18n data-ko="이미지 준비중" data-en="image soon">이미지 준비중</span>
-            </div>
-            <div class="project-content">
-              <div class="project-date">2026.01 - 2026.02</div>
-              <h3>HAI! Hecto AI Challenge</h3>
-              <p data-i18n data-ko="딥페이크 탐지 AI 모델 개발 프로젝트입니다. 프로젝트 총괄, 노션 운영, 역할 분담, 데이터 수집과 전처리, 모델링, GPU 서버 관리를 담당했습니다." data-en="A deepfake detection AI model project. I managed the project, organized roles and schedule, collected and preprocessed data, built models, and handled GPU server work.">
-                딥페이크 탐지 AI 모델 개발 프로젝트입니다. 프로젝트 총괄, 노션 운영, 역할 분담,
-                데이터 수집과 전처리, 모델링, GPU 서버 관리를 담당했습니다.
-              </p>
-              <div class="tag-row">
-                <span class="tag ai" data-i18n data-ko="AI 엔지니어" data-en="AI Engineer">AI 엔지니어</span>
-                <span class="tag" data-i18n data-ko="프로젝트 총괄" data-en="Project Lead">프로젝트 총괄</span>
-                <span class="tag" data-i18n data-ko="데이터 전처리" data-en="Preprocessing">데이터 전처리</span>
-                <span class="tag" data-i18n data-ko="GPU 서버" data-en="GPU Server">GPU 서버</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-row">
-            <div class="project-visual cream" data-label="RESEARCH" data-label-ko="리서치" data-label-en="RESEARCH">
-              <div class="placeholder-icon">SHAP</div>
-              <span class="image-note" data-i18n data-ko="이미지 준비중" data-en="image soon">이미지 준비중</span>
-            </div>
-            <div class="project-content">
-              <div class="project-date">2026.02 - 2026.04</div>
-              <h3 data-i18n data-ko="산재보험패널 소득 변화 분석" data-en="Income change analysis with workers' compensation panel data">산재보험패널 소득 변화 분석</h3>
-              <p data-i18n data-ko="원소속 복귀 후 직종 및 고용형태에 따른 소득 변화 차이를 분석한 포스터 논문 프로젝트입니다. 1저자로 프로젝트를 총괄하고 EDA, SHAP 분석, 결과 해석과 논문 작성을 진행했습니다." data-en="A poster research project analyzing income changes after return-to-work by occupation and employment type. As first author, I led the project, EDA, SHAP analysis, interpretation, and writing.">
-                원소속 복귀 후 직종 및 고용형태에 따른 소득 변화 차이를 분석한 포스터 논문 프로젝트입니다.
-                1저자로 프로젝트를 총괄하고 EDA, SHAP 분석, 결과 해석과 논문 작성을 진행했습니다.
-              </p>
-              <div class="tag-row">
-                <span class="tag research" data-i18n data-ko="데이터 분석" data-en="Data Analysis">데이터 분석</span>
-                <span class="tag research" data-i18n data-ko="1저자" data-en="First Author">1저자</span>
-                <span class="tag ai">SHAP</span>
-                <span class="tag" data-i18n data-ko="논문 작성" data-en="Research Writing">논문 작성</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-row">
-            <div class="project-visual orange" data-label="DATA" data-label-ko="데이터" data-label-en="DATA">
-              <div class="placeholder-icon">HEAT</div>
-              <span class="image-note" data-i18n data-ko="이미지 준비중" data-en="image soon">이미지 준비중</span>
-            </div>
-            <div class="project-content">
-              <div class="project-date">2025.08 - 2025.10</div>
-              <h3 data-i18n data-ko="폭염 취약 지역 분석 및 스마트 쉼터 최적 입지 선정" data-en="Heat-vulnerable area analysis and smart shelter siting">폭염 취약 지역 분석 및 스마트 쉼터 최적 입지 선정</h3>
-              <p data-i18n data-ko="폭염 취약 지역을 분석하고 스마트 쉼터의 최적 입지를 제안한 데이터 프로젝트입니다. 데이터 수집, 전처리, EDA를 담당했고 서울시 빅데이터캠퍼스 공모전 최우수상을 수상했습니다." data-en="A data project identifying heat-vulnerable areas and optimal smart shelter locations. I handled data collection, preprocessing, and EDA, winning the grand prize at Seoul Big Data Campus.">
-                폭염 취약 지역을 분석하고 스마트 쉼터의 최적 입지를 제안한 데이터 프로젝트입니다.
-                데이터 수집, 전처리, EDA를 담당했고 서울시 빅데이터캠퍼스 공모전 최우수상을 수상했습니다.
-              </p>
-              <div class="tag-row">
-                <span class="tag research" data-i18n data-ko="데이터 분석" data-en="Data Analysis">데이터 분석</span>
-                <span class="tag">EDA</span>
-                <span class="tag" data-i18n data-ko="공공데이터" data-en="Public Data">공공데이터</span>
-                <span class="tag award" data-i18n data-ko="최우수상" data-en="Grand Prize">최우수상</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-row">
-            <div class="project-visual yellow" data-label="MODEL" data-label-ko="모델" data-label-en="MODEL">
-              <div class="placeholder-icon">TS</div>
-              <span class="image-note" data-i18n data-ko="이미지 준비중" data-en="image soon">이미지 준비중</span>
-            </div>
-            <div class="project-content">
-              <div class="project-date">2025.03 - 2025.05</div>
-              <h3 data-i18n data-ko="트렌드 생명주기 예측 모델" data-en="Trend lifecycle prediction model">트렌드 생명주기 예측 모델</h3>
-              <p data-i18n data-ko="시계열 분석 기반 트렌드 생명주기 예측 모델을 통해 마케팅 전략을 수립한 프로젝트입니다. 아이디어 발제, 프로젝트 기획, 데이터 수집과 전처리, EDA를 담당했습니다." data-en="A time-series project for predicting trend lifecycles and deriving marketing strategies. I proposed the idea, planned the project, collected and preprocessed data, and conducted EDA.">
-                시계열 분석 기반 트렌드 생명주기 예측 모델을 통해 마케팅 전략을 수립한 프로젝트입니다.
-                아이디어 발제, 프로젝트 기획, 데이터 수집과 전처리, EDA를 담당했습니다.
-              </p>
-              <div class="tag-row">
-                <span class="tag research" data-i18n data-ko="데이터 분석" data-en="Data Analysis">데이터 분석</span>
-                <span class="tag ai" data-i18n data-ko="시계열 모델링" data-en="Time Series">시계열 모델링</span>
-                <span class="tag" data-i18n data-ko="프로젝트 기획" data-en="Project Planning">프로젝트 기획</span>
-                <span class="tag">Oral Presentation</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-row">
-            <div class="project-visual red" data-label="TEXT" data-label-ko="텍스트" data-label-en="TEXT">
-              <div class="placeholder-icon">TM</div>
-              <span class="image-note" data-i18n data-ko="이미지 준비중" data-en="image soon">이미지 준비중</span>
-            </div>
-            <div class="project-content">
-              <div class="project-date">2024.11 - 2024.12</div>
-              <h3 data-i18n data-ko="텍스트 마이닝을 통해 본 트럼프의 한미외교" data-en="Trump's Korea-US diplomacy through text mining">텍스트 마이닝을 통해 본 트럼프의 한미외교</h3>
-              <p data-i18n data-ko="정치 텍스트를 수집하고 전처리한 뒤 데이터 분석을 통해 한미외교 담론의 특징을 해석한 프로젝트입니다." data-en="A text mining project that collected and preprocessed political text, then analyzed patterns in Korea-US diplomacy discourse.">
-                정치 텍스트를 수집하고 전처리한 뒤 데이터 분석을 통해 한미외교 담론의 특징을 해석한 프로젝트입니다.
-              </p>
-              <div class="tag-row">
-                <span class="tag research" data-i18n data-ko="텍스트 마이닝" data-en="Text Mining">텍스트 마이닝</span>
-                <span class="tag" data-i18n data-ko="정치 데이터" data-en="Political Data">정치 데이터</span>
-                <span class="tag" data-i18n data-ko="전처리" data-en="Preprocessing">전처리</span>
-                <span class="tag" data-i18n data-ko="결과 해석" data-en="Interpretation">결과 해석</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-row">
-            <div class="project-visual cream" data-label="SOCIAL" data-label-ko="소셜" data-label-en="SOCIAL">
-              <div class="placeholder-icon">YT</div>
-              <span class="image-note" data-i18n data-ko="이미지 준비중" data-en="image soon">이미지 준비중</span>
-            </div>
-            <div class="project-content">
-              <div class="project-date">2024.05 - 2024.06</div>
-              <h3 data-i18n data-ko="유튜브 상의 결집 효과" data-en="Rally effect on political YouTube">유튜브 상의 결집 효과</h3>
-              <p data-i18n data-ko="국정 운영 지지도에 따른 정치 유튜브 조회수 변화를 분석했습니다. 아이디어 발제, 프로젝트 기획, 데이터 수집과 전처리, 모델링 및 결과 해석을 담당했습니다." data-en="An analysis of political YouTube view changes according to government approval. I proposed the idea, planned the project, collected and preprocessed data, modeled, and interpreted results.">
-                국정 운영 지지도에 따른 정치 유튜브 조회수 변화를 분석했습니다.
-                아이디어 발제, 프로젝트 기획, 데이터 수집과 전처리, 모델링 및 결과 해석을 담당했습니다.
-              </p>
-              <div class="tag-row">
-                <span class="tag research" data-i18n data-ko="데이터 분석" data-en="Data Analysis">데이터 분석</span>
-                <span class="tag" data-i18n data-ko="모델링" data-en="Modeling">모델링</span>
-                <span class="tag" data-i18n data-ko="정치 커뮤니케이션" data-en="Political Communication">정치 커뮤니케이션</span>
-                <span class="tag" data-i18n data-ko="프로젝트 기획" data-en="Project Planning">프로젝트 기획</span>
-              </div>
-            </div>
-          </article>
         </div>
       </div>
     </section>
@@ -1248,7 +1255,7 @@
     </section>
   </main>
 
-  <footer class="footer">
+  <footer id="contact" class="footer">
     <div class="footer-inner">
       <div>
         <strong data-i18n data-ko="김연비" data-en="YeonBee Kim">김연비</strong>
@@ -1256,6 +1263,7 @@
       </div>
       <div class="hero-actions">
         <a class="button" href="mailto:yeonbee0427@gmail.com">Email</a>
+        <a class="button" href="tel:+821031457863">010-3145-7863</a>
         <a class="button" href="https://github.com/KimYeonBee" target="_blank" rel="noreferrer">GitHub</a>
       </div>
     </div>
